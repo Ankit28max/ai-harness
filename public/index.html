@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ai-harness dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">⌁</div>
+        <div>
+          <h1>ai-harness</h1>
+          <p id="status-line">connecting…</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Sessions</h2>
+          <button id="new-session" class="ghost-btn" type="button">+ New</button>
+        </div>
+        <ul id="session-list" class="session-list"></ul>
+      </section>
+
+      <section class="panel files-panel">
+        <div class="panel-head">
+          <h2>Workspace</h2>
+          <button id="refresh-files" class="ghost-btn" type="button">Refresh</button>
+        </div>
+        <p id="workspace-path" class="workspace-path"></p>
+        <div id="file-tree" class="file-tree"></div>
+      </section>
+    </aside>
+
+    <main id="main">
+      <div id="timeline" aria-live="polite">
+        <div class="welcome card">
+          <h2>What should the agent do?</h2>
+          <p>
+            Ask about the workspace, request a change, or try a demo prompt.
+            File writes and shell commands always ask for your approval first.
+          </p>
+          <div class="chips">
+            <button type="button" class="chip" data-prompt="List the workspace and tell me what this project is">Explore workspace</button>
+            <button type="button" class="chip" data-prompt="Write a demo file">Write a demo file</button>
+            <button type="button" class="chip" data-prompt="Run a command to say hello">Run a command</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="composer">
+        <textarea
+          id="prompt"
+          rows="3"
+          placeholder="Ask the agent…  (Enter to send, Shift+Enter for a new line)"
+          autocomplete="off"
+        ></textarea>
+        <button id="send" type="submit">Send</button>
+      </form>
+    </main>
+
+    <section id="viewer" hidden aria-label="File viewer">
+      <header>
+        <span id="viewer-path"></span>
+        <button id="viewer-close" class="ghost-btn" type="button">Close</button>
+      </header>
+      <pre id="viewer-content"></pre>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
