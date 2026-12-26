@@ -1,20 +1,31 @@
 {
-  "name": "agent-harness",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "start": "tsx src/index.ts",
-    "typecheck": "tsc --noEmit"
+  "bin": {
+    "ai-harness": "dist/index.js"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",
     "dotenv": "^16.4.7",
     "zod": "^3.24.2"
   },
+  "description": "A small, safe coding-agent harness: Gemini + sandboxed tools, CLI, REPL and a local web dashboard. Runs offline with a mock provider.",
   "devDependencies": {
     "@types/node": "^22.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
-  }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist/index.js",
+  "name": "agent-harness",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "tsx src/index.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "ui": "tsx src/index.ts --ui"
+  },
+  "type": "module",
+  "version": "0.2.0"
 }
